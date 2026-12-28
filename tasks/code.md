@@ -120,6 +120,18 @@ LogWorldPartition: Display: Streaming-Stats ohne Fehler
 ### Messpunkte
 FPS (1080p/Medium), RAM/VRAM-Spitze, Streaming-Hitch-Zeit, Cold-Start-Ladezeit.
 
+### Editor-Anleitung (Assets werden in Schritt 12 angelegt — hier nur die Reihenfolge)
+1. Map mit Window-Mode **World Partition** anlegen: `Content/Maps/LW_WorldPartition` (Editor:
+   File → New Level → Template *Empty Open World*). Die `LMWorldSettings`-Defaults kommen aus
+   `DefaultEngine.ini` (`[/Script/LivingWorld.LMWorldSettings]`) — kein WorldSettings-Asset nötig.
+2. **HLOD-Layer:** `DefaultWorldPartitionHLODLayer` ist bereits in `DefaultEngine.ini` gesetzt
+   (`/Engine/Maps/Templates/HLODs/HLODLayer_Instanced`); im Editor unter WorldSettings → *HLOD
+   Layer* nur die Instanz bestätigen.
+3. **Streaming-Debug:** `ALMStreamingDebugActor`-Instanz in die Map platzieren (Platzhalter-Icon).
+4. **Testzonen:** 4× `ALMTestZoneActor` (ZoneIndex 0–3) in die Map platzieren — in Schritt 12
+   automatisch/namentlich ausgeführt.
+5. Map speichern; HLOD-Build-Test (`Build HLODs`) erst in Schritt 12/13.
+
 ---
 
 ## T-02 · MassEntity-Test 1000 NPCs (Schritt 18, Skalierung 10×)
