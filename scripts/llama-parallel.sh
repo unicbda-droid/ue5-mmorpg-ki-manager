@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Startet llama-server VRAM-schonend (parallel zum UE5-Editor).
+# Hinweis: Ohne --n-gpu-layers nutzt llama Auto-Fit = maximale Layer = schnellste
+# Inferenz (systemd-Standard). Dieses Skript limitiert bewusst fuer Koexistenz.
 # Stoppt ggf. den systemd-Service, damit nicht zwei Instanzen laufen.
 systemctl --user stop llama-server 2>/dev/null || true
 pkill -f "llama-server.*--port 8080" 2>/dev/null || true

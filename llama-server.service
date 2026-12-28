@@ -11,12 +11,13 @@ ExecStart=/usr/bin/llama-server \
   --mmproj /home/admin/models/qwen4-gguf/mmproj-Qwen4-35B-A3B-F16.gguf \
   -c 16384 -n 4096 --parallel 1 -b 512 -ub 256 \
   --cache-type-k q8_0 --cache-type-v q8_0 \
-  --n-gpu-layers 18 --image-min-tokens 256 \
   --no-reasoning-preserve --host 127.0.0.1 --port 8080 \
   --api-key-file /home/admin/.config/opencode/llama-api-key
 Restart=on-failure
 RestartSec=5
 Nice=10
+# Auto-Fit: kein --n-gpu-layers => maximale GPU-Layer (schnellste Inferenz).
+# Vor ComfyUI/UE5-Editor: ai-rotate.sh stoppt llama-server.
 
 [Install]
 WantedBy=default.target

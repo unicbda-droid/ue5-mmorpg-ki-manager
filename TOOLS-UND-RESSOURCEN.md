@@ -74,12 +74,13 @@ Liste live: `gh repo list unicbda-droid --limit 100`
 
 | Kombination | VRAM | Machbar? |
 |---|---|---|
-| llama-server (16k Kontext, 18 GPU-Layer ≈ 11,3 GB) allein | ~11,3 GB | ✅ ja (aktuell, 4,6 GB frei) |
-| + ComfyUI idle (0,8–3,5 GB) | ~12–15 GB | ⚠️ nur idle, keine Bildgenerierung |
-| + UE5-Editor (10–12 GB) | >21 GB | ❌ nein → llama/Comfy stoppen |
-| ComfyUI Bildgenerierung (SDXL/Flux 6–10 GB) + llama | >17 GB | ❌ nein → llama stoppen |
+| llama-server (16k, **Auto-Fit / max. Layer** ≈ 14–15 GB) allein | ~14–15 GB | ✅ ja (schnellste Inferenz, Rest ~1–2 GB) |
+| llama-server (Parallel-Config `llama-parallel.sh`, 16 Layer ≈ 11 GB) | ~11 GB | ✅ ja, ComfyUI idle möglich |
+| + UE5-Editor (10–12 GB) | >24 GB | ❌ nein → `ai-rotate.sh ue5` stoppt llama |
+| ComfyUI Bildgenerierung (6–10 GB) + llama | >20 GB | ❌ nein → `ai-rotate.sh comfy` stoppt llama |
 
-> **Kontext-/Speed-Fix (F-001…F-003):** `opencode run` lädt agentisch mehrere Doku-Dateien → 18.656 Tokens > 16k. Lösung statt Kontextvergrößerung: **isoliertes Schritt-Sandbox-Verzeichnis** (`logs/sandbox/step-N` mit nur `AUFGABE.md`), plus `-c 16384 --n-gpu-layers 18` für schnelleren GPU-Offload (statt 14 Layer/32k). Slot-Default 45 min.
+> **Auto-Fit (Tipp):** Ohne `--n-gpu-layers` legt llama.cpp automatisch **maximal viele Layer auf die GPU** → deutlich schneller für die Agenten-Schritte. Der systemd-Service nutzt deshalb Auto-Fit. `scripts/llama-parallel.sh` behält bewusst ein fixes Limit für Koexistenz mit ComfyUI/Editor.
+> **Kontext-/Speed-Fix (F-001…F-003):** `opencode run` lädt agentisch mehrere Doku-Dateien → 18.656 Tokens > 16k. Lösung: **isoliertes Schritt-Sandbox-Verzeichnis** (`logs/sandbox/step-N` mit nur `AUFGABE.md`). Slot-Default 45 min.
 
 **Rotations-Skript:**
 ```bash
