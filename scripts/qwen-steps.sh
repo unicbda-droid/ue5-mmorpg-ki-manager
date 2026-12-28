@@ -183,6 +183,7 @@ PY
       echo "- Nur Open Source/Free (CC0/MIT/Apache/GPL), keine Secrets ausgeben"
       echo "- Vor 'fertig': cd $DIR && ./scripts/qa.sh (6/6)"
       echo "- Bei Unklarheit/Problem: cd $DIR && ./scripts/qwen-steps.sh ask \"Frage\" → blockiert Lauf"
+      echo "- KONTEXTSCHUTZ: keine Datei > 5 KB vollständig lesen! MMORPG-Plan.md (75 KB) NUR mit sed -n 'A,Bp' laut Schrittdatei; keine Verzeichnis-Listings des Projektordners."
     } > "$SB/AUFGABE.md"
     PROMPT="Lies AUSSCHLIESSLICH AUFGABE.md in diesem Verzeichnis und führe genau diesen einen Schritt aus. Lies KEINE anderen Dateien automatisch und kein Verzeichnis-Listing des Projektordners; falls eine bestimmte Datei benötigt wird, lies nur diese eine gezielt per Absolutpfad. Bericht im Format: PROJEKT | AKTION | TOOL | ERGEBNIS | QK-STATUS."
     if timeout "$LIMIT" opencode run --model "$MODEL" --auto "$PROMPT" "$SB" > "$LOGDIR/step-$((idx+1)).log" 2>&1; then

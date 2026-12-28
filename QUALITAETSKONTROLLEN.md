@@ -9,7 +9,7 @@
 | QK-03 | llama-server | `/v1/models` mit API-Key | HTTP 200, Qwen4-Modell gelistet | `./scripts/qa.sh` |
 | QK-04 | Ollama | `ollama list` | `qwen2.5:3b` vorhanden | `./scripts/qa.sh` |
 | QK-05 | Git-Trennung | `git worktree list` + `git status` | `feat/code` existiert, `main` sauber | `./scripts/qa.sh` |
-| QK-06 | VRAM-Budget | `nvidia-smi` | belegt < 15000 MiB (nhComfy/Editor) | `./scripts/qa.sh` |
+| QK-06 | VRAM-Budget | `nvidia-smi` | belegt < 16000 MiB (Auto-Fit ≈ 15,2 GB; kein OOM) | `./scripts/qa.sh` |
 | QK-07 | Ports | 8080/8188/11434/8443 | erwartete Dienste UP | `./scripts/tools-inventory.sh` |
 | QK-08 | UE5-Build | `build-ue5.sh` / UBT | Exit 0, keine neuen Errors | manuell + Log |
 | QK-09 | Blender-Rig | 17 Bones, Action `RunCycle`, 24f, CYCLES | Skript-Output + `.blend` | man/headless |

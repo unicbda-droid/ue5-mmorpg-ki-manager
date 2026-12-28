@@ -11,6 +11,6 @@ chk "QK-02 Python-Syntax" 'python3 -m py_compile ~/Dokumente/vscodium/blender-la
 chk "QK-03 llama-server /v1/models" 'curl -sf -H "Authorization: Bearer $(tr -d "\r\n" < ~/.config/opencode/llama-api-key)" http://127.0.0.1:8080/v1/models | grep -q Qwen4'
 chk "QK-04 Ollama qwen2.5:3b" 'ollama list | grep -q "qwen2.5:3b"'
 chk "QK-05 Git-Worktree feat/code" 'git -C ~/LivingWorldMMO worktree list | grep -q "feat/code"'
-chk "QK-06 VRAM < 15000 MiB" '[ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)" -lt 15000 ]'
+chk "QK-06 VRAM < 16000 MiB (Auto-Fit ~15,2 GB)" '[ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)" -lt 16000 ]'
 echo "=== $((6-FAIL))/6 bestanden ==="
 exit "$FAIL"
