@@ -10,6 +10,7 @@ LOGDIR="$DIR/logs"
 STATE="$LOGDIR/steps-state.json"
 SHIFT_LOG="$LOGDIR/steps.log"
 KEYFILE="$HOME/.config/opencode/llama-api-key"
+MODEL="${MODEL:-llama/qwen4-35b}"
 mkdir -p "$LOGDIR"
 
 mapfile -t STEPS < <(find "$STEPS_DIR" -maxdepth 1 -name '*.md' | sort)
@@ -165,13 +166,26 @@ PY
     TITLE="$(head -1 "$f" | sed 's/^# *//')"
     setf status running
     log "START Schritt $((idx+1))/$N: $TITLE"
-    LIMIT="${STEP_TIMEOUT:-2400}"   # default 40 min pro Schritt
-    PROMPT="Du bist Systemadmin & Lead Developer. Führe AUSSCHLIESSLICH diesen einen Schritt aus:
----
-$(cat "$f")
----
-Regeln (kurz): VRAM-Rotation (ai-rotate.sh), Plan nur in diesem Ordner / Code nur in ~/LivingWorldMMO-code (feat/code), nur Open Source/Free, keine Secrets ausgeben, vor 'fertig' ./scripts/qa.sh. Lies bei Bedarf gezielt EINE Datei (AGENTEN-AUFTRAG.md, MEILENSTEINE.md, FRAGEN-UND-PROBLEME.md, PM-UEBERSICHT.md), nie alle auf einmal. Bei Unklarheit: ./scripts/qwen-steps.sh ask \"Frage\" (blockiert Lauf). Bericht: PROJEKT | AKTION | TOOL | ERGEBNIS | QK-STATUS."
-    if timeout "$LIMIT" opencode run --model llama/qwen4-35b --auto "$PROMPT" > "$LOGDIR/step-$((idx+1)).log" 2>&1; then
+    LIMIT="${STEP_TIMEOUT:-2700}"   # default 45 min pro Schritt
+    # Isoliertes Schritt-Verzeichnis: verhindert, dass der Agent automatisch alle
+    # Doku-Dateien des Projekts in den 16k-Kontext laedt (Ursache von F-001/F-002).
+    SB="$LOGDIR/sandbox/step-$((idx+1))"
+    rm -rf "$SB"; mkdir -p "$SB"
+    {
+      echo "# Schritt $((idx+1)) von $N — $(head -1 "$f")"
+      echo "Projektordner: $DIR"
+      echo
+      cat "$f"
+      echo
+      echo "## Kurzregeln"
+      echo "- VRAM-Rotation: ./scripts/ai-rotate.sh {llama|comfy|ue5|ollama3b}"
+      echo "- Plan/Doku nur in $DIR, Code nur in ~/LivingWorldMMO-code (feat/code)"
+      echo "- Nur Open Source/Free (CC0/MIT/Apache/GPL), keine Secrets ausgeben"
+      echo "- Vor 'fertig': cd $DIR && ./scripts/qa.sh (6/6)"
+      echo "- Bei Unklarheit/Problem: cd $DIR && ./scripts/qwen-steps.sh ask \"Frage\" → blockiert Lauf"
+    } > "$SB/AUFGABE.md"
+    PROMPT="Lies AUSSCHLIESSLICH AUFGABE.md in diesem Verzeichnis und führe genau diesen einen Schritt aus. Lies KEINE anderen Dateien automatisch und kein Verzeichnis-Listing des Projektordners; falls eine bestimmte Datei benötigt wird, lies nur diese eine gezielt per Absolutpfad. Bericht im Format: PROJEKT | AKTION | TOOL | ERGEBNIS | QK-STATUS."
+    if timeout "$LIMIT" opencode run --model "$MODEL" --auto "$PROMPT" "$SB" > "$LOGDIR/step-$((idx+1)).log" 2>&1; then
       ./scripts/qa.sh >> "$LOGDIR/step-$((idx+1)).log" 2>&1 || true
       log "ENDE  Schritt $((idx+1))/$N: $TITLE (Log: step-$((idx+1)).log)"
       setf index $((idx+1)); setf status idle

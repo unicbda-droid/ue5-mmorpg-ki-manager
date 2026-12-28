@@ -74,12 +74,12 @@ Liste live: `gh repo list unicbda-droid --limit 100`
 
 | Kombination | VRAM | Machbar? |
 |---|---|---|
-| llama-server (32k Kontext, 14 Layer ≈ 9,4 GB) allein | ~9,4 GB | ✅ ja (aktuell, 6,6 GB frei) |
-| + ComfyUI idle (0,8–3,5 GB) | ~10–13 GB | ⚠️ nur idle, keine Bildgenerierung |
-| + UE5-Editor (10–12 GB) | >19 GB | ❌ nein → llama/Comfy stoppen |
-| ComfyUI Bildgenerierung (SDXL/Flux 6–10 GB) + llama | >16 GB | ❌ nein → llama stoppen |
+| llama-server (16k Kontext, 18 GPU-Layer ≈ 11,3 GB) allein | ~11,3 GB | ✅ ja (aktuell, 4,6 GB frei) |
+| + ComfyUI idle (0,8–3,5 GB) | ~12–15 GB | ⚠️ nur idle, keine Bildgenerierung |
+| + UE5-Editor (10–12 GB) | >21 GB | ❌ nein → llama/Comfy stoppen |
+| ComfyUI Bildgenerierung (SDXL/Flux 6–10 GB) + llama | >17 GB | ❌ nein → llama stoppen |
 
-> **Kontext-Fix (F-002):** `opencode run` lädt agentisch mehrere Doku-Dateien und brauchte 18.656 Tokens. `llama-server` läuft deshalb mit `-c 32768 --n-gpu-layers 14` (statt 16384/16) — VRAM sogar geringer als zuvor.
+> **Kontext-/Speed-Fix (F-001…F-003):** `opencode run` lädt agentisch mehrere Doku-Dateien → 18.656 Tokens > 16k. Lösung statt Kontextvergrößerung: **isoliertes Schritt-Sandbox-Verzeichnis** (`logs/sandbox/step-N` mit nur `AUFGABE.md`), plus `-c 16384 --n-gpu-layers 18` für schnelleren GPU-Offload (statt 14 Layer/32k). Slot-Default 45 min.
 
 **Rotations-Skript:**
 ```bash
