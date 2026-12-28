@@ -1,0 +1,9 @@
+logs/
+tutorials/
+*.log
+*api-key*
+*password*
+*PW*
+.env
+__pycache__/
+*.pyc

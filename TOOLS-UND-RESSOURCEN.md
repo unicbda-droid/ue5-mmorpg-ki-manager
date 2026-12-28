@@ -1,0 +1,95 @@
+# Toolchain & Ressourcen (Open Source / Free)
+
+Stand: 28.12.2026 · Rechner: `admin@CachyOS` · RTX 4090 Laptop (16 GB VRAM), 32 GB RAM
+
+## 1. Laufende Dienste
+
+| Dienst | Adresse | Zweck | Start / Stop |
+|---|---|---|---|
+| **llama-server** (Qwen4-35B-A3B Q4_K_M GGUF) | `http://127.0.0.1:8080/v1` | Lokales LLM (OpenCode `llama/qwen4-35b`) | `systemctl --user start/stop llama-server` |
+| **ComfyUI** (Stable Diffusion / Flux) | `http://127.0.0.1:8188` | Bildgenerierung | `~/AI/start-comfyui.sh` / `pkill -f ComfyUI/main.py` |
+| **DDNSS / www.service** | `https://unicbda.ddnss.de:8443` | Statische Website | `systemctl --user start/stop www.service` |
+| **Ollama** | `http://127.0.0.1:11434` | Zweites lokales LLM (bei Bedarf) | `~/AI/start-ollama.sh` / `pkill ollama` |
+
+**Ollama-Modell (neu geladen, Apache-2.0):** `qwen2.5:3b` (1,9 GB) — passt in die restliche VRAM, wenn ComfyUI pausiert.
+
+## 2. Weitere installierte / freie Tools
+
+| Tool | Pfad / Befehl | Lizenz / Quelle |
+|---|---|---|
+| Stable Diffusion WebUI Neo / Forge | `~/AI/stable-diffusion-webui-neo`, `~/AI/start-forge.sh` | Open Source (AGPL) |
+| ComfyUI Desktop AppImage | `~/Downloads/comfyui-desktop-2-1.1.6x86_64.AppImage` | Open Source |
+| Blender 5.2.2 LTS | `~/.local/bin/blender` | GPL |
+| Krita, GIMP | `/usr/bin/krita`, `/usr/bin/gimp` | GPL |
+| Thunderbird | `/usr/bin/thunderbird` | MPL / GPL |
+| OpenCode + lokale Models-Doku | `~/opencode-llama-tutorial`, `~/Dokumente/vscodium/Wie-der-KI-Assistent-gestartet-wird.md` | MIT / lokal |
+| GitHub CLI (Account `unicbda-droid`) | `~/.local/bin/gh` | MIT |
+| Build-Tools | `cmake`, `g++`, `git`, `curl`, `python3` | Open Source |
+
+## 3. Open-Source KI-Plattformen (Bionic / Anything)
+
+| Projekt | Lizenz | GitHub | Zweck |
+|---|---|---|---|
+| **Bionic-GPT** | Apache-2.0 | https://github.com/bionic-gpt/bionic-gpt | Self-hosted Agentic AI, On-Premise / Air-Gapped |
+| **AnythingLLM** | MIT | https://github.com/Mintplex-Labs/anything-llm | Dokumente-Chat & RAG, multi-provider, local-first |
+| **LM Studio Bionic** | frei (Local) | https://www.lmaistudio.com/ | Lokaler Agent (LM Studio Runtime, llama.cpp) |
+| **Angra** | BSL-1.0 | https://github.com/shokribardiya/Angra-AI-Model-Collaboration-Bridge-.-Bardiya-Shokri- | Bridge zur Modell-Koordination lokal (LM Studio / Bionic) |
+
+> Nicht automatisch installiert (spart 50 GB freien Disk-Space). Bei Bedarf:
+> `git clone https://github.com/Mintplex-Labs/anything-llm.git ~/AI/anything-llm`
+> `git clone https://github.com/bionic-gpt/bionic-gpt.git ~/AI/bionic-gpt`
+
+## 4. Tutorials & Lernquellen (frei)
+
+| Quelle | Lizenz | Lokal / Link |
+|---|---|---|
+| **NeHe OpenGL Lessons** (GameDev.net Archiv, 43 Plattformen/Sprachen) | MIT | `tutorials/nehe-opengl/` (geklont) · https://github.com/gamedev-net/nehe-opengl |
+| NeHe mit GLFW | MIT | https://github.com/pjreddie/NeHe-Tutorials-Using-GLFW |
+| NeHe mit Qt5 | LGPL-3.0 | https://github.com/cwc1987/NeHe_OpenGL_Qt5 |
+| OpenCode + lokales llama Setup (deutsch) | lokal | `~/opencode-llama-tutorial/01-opencode.md` … `04-dokumentation.md` |
+| llama.cpp / Qwen4 / Blender-MCP Setup | lokal | `~/Dokumente/vscodium/blender-laufender-mensch/docs/setup-llama-opencode-blender.md` |
+| Blender Rigging & Animation (Laufzyklus) | lokal | `~/Dokumente/vscodium/blender-laufender-mensch/docs/architektur.md` |
+
+## 5. Assets & Modelle (Open Source / CC0)
+
+| Quelle | Lizenz | Nutzung |
+|---|---|---|
+| Hugging Face Cache `~/.cache/huggingface` (16 GB) | Apache/MIT (je Repo) | `Qwen4-35B-A3B`, `granite-3.1-8b-instruct`, `ERNIE-4.5-21B-A3B-PT`, `Qwen4-35B-A3B-GGUF`, `flux_text_encoders` |
+| GGUF-Ordner `~/models/qwen4-gguf/` | Apache-2.0 | llama-server (aktiv) |
+| Ollama `qwen2.5:3b`, `qwen:latest`, `deepseek-r1-abliterated:8b`, `qwen4:35b-a3b` | Apache/MIT | `ollama list` |
+| Poly Haven (`https://api.polyhaven.com`) | **CC0** | 522 3D-Modelle + Texturen/HDRIs, frei kommerziell nutzbar |
+| `~/AI/models`, `~/AI/video-models` | lokal | ComfyUI / SD / Video-Modelle |
+
+## 6. Eigene GitHub-Repos (`unicbda-droid`)
+
+- `unreal-engine-build-log` (UE5 Build-Log & MMORPG-Plan)
+- `opencode-llama-tutorial` (Setup-Doku)
+- Weitere lokale Repos: `~/UnrealEngine`, `~/LivingWorldMMO`, `~/AI/*`, `~/sceneforge`, `~/Arena2004`, `~/openclaw`, `~/voice-agent`, `~/Automated-Video-Generator`, `~/Dokumente/vscodium/blender-laufender-mensch`
+
+Liste live: `gh repo list unicbda-droid --limit 100`
+
+## 7. VRAM-Budget & Rotationsregel
+
+**16 GB VRAM reichen nicht für alles gleichzeitig:**
+
+| Kombination | VRAM | Machbar? |
+|---|---|---|
+| llama-server (12,5 GB) + ComfyUI idle (0,8 GB) | ~13,3 GB | ✅ ja (aktuell) |
+| + Ollama `qwen2.5:3b` (~2 GB) | ~15,3 GB | ⚠️ knapp, nur ohne Bildgenerierung |
+| + UE5-Editor (10–12 GB) | >23 GB | ❌ nein → llama/Comfy stoppen |
+| ComfyUI Bildgenerierung (SDXL/Flux 6–10 GB) + llama | >18 GB | ❌ nein → llama stoppen |
+
+**Rotations-Skript:**
+```bash
+./scripts/ai-rotate.sh status
+./scripts/ai-rotate.sh ue5       # llama + Comfy stoppen, Editor frei
+./scripts/ai-rotate.sh llama     # Comfy stoppen, llama starten
+./scripts/ai-rotate.sh comfy     # llama stoppen, Comfy starten
+./scripts/ai-rotate.sh ollama3b  # qwen2.5:3b laden (kleines 2. Modell)
+```
+
+## 8. Inventar live prüfen
+
+```bash
+./scripts/tools-inventory.sh
+```

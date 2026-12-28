@@ -1,0 +1,47 @@
+# Fragen & Probleme — Eskalations- und Lösungsprotokoll
+
+**Regel:** Bei jeder Unklarheit, jedem Konflikt, jeder fehlenden Information oder jedem QK-Fehler wird **eine Frage/Problem eingetragen und gestellt** — nicht geraten, nicht übergangen, nicht stillschweigend „fertig“ gemeldet. Der Schritt-Lauf wechselt auf `blocked` bis zur Klärung.
+
+## Prozess
+
+| Schritt | Aktion | Befehl / Datei | Ergebnis |
+|---|---|---|---|
+| 1 | Frage/Problem erkennen (Schritt N, QK-FAIL, fehlende Spec, VRAM-/Lizenz-/Zielkonflikt) | Agent / Admin | Eindeutige Formulierung |
+| 2 | Eintragen + **stellen** (an User oder Admin, je nach Entscheidungsbefugnis laut RACI) | `./scripts/qwen-steps.sh ask "Frage …"` | `status=blocked`, Eintrag in dieser Datei + `logs/fragen.log`, Frage wird aktiv gestellt |
+| 3 | Antwort / Entscheidung einholen (User im Chat, Admin mit sudo/Systemwissen, GitHub/Google bei Fakten) | Chat / Doku / Web | Entscheidung mit Datum |
+| 4 | Lösung dokumentieren + freigeben | `./scripts/qwen-steps.sh resolve F-001 "Entscheidung …"` | `status=idle`, gelöst, Schritt kann erneut laufen (`goto N` / `next`) |
+| 5 | Verifikation | `./scripts/qa.sh`, QK des Schritts | Nachweis im Schritt-Log |
+
+**Wichtig:** `status=blocked` stoppt die Automation genauso wie `paused` — es wird **kein** weiterer Schritt ausgeführt, solange eine offene Frage existiert.
+
+## Protokoll-Tabelle
+
+| ID | Schritt | Art | Frage / Problem | Gestellt an | Antwort / Entscheidung | Lösung | Status | Datum |
+|---|---|---|---|---|---|---|---|---|
+
+Art: `FRAGE` (Information/Entscheidung fehlt) · `PROBLEM` (Fehler/Blockade/QK-FAIL) · `ESKALATION` (RACI/Grenze überschritten)
+
+## Typische Fälle & Zuständigkeit
+
+| Fall | Gestellt an | Warum nicht selbst entscheiden |
+|---|---|---|
+| Ziel / Umfang eines MMORPG-Features unklar | **User** | Produktentscheidung |
+| Merge nach `main`, Löschung, Root-/Netzwerk-Änderung | **User** | RACI: A = User |
+| VRAM-Konflikt, Dienst/Service, Paket, sudo | **Admin** | Systemverantwortung |
+| API/Flag unbekannt | Admin → GitHub/Google | Anleitung statt Raten |
+| QK-FAIL / Build-Error / Timeout | **Admin** + ggf. User | Fehlerursache klären, nicht ignorieren |
+| Lizenz unklar | **User** | CC0/MIT/Apache/GPLOnly-Regel |
+| Datei existiert bereits mit unbekanntem Inhalt | **User** | Keine fremde Arbeit überschreiben |
+
+## Format der aktiven Frage (wenn gestellt)
+
+```
+[F-001 | Schritt 05 | PROBLEM]
+Frage/Problem: …
+Betroffene Datei/en: …
+Optionen: A) …  B) …
+Empfehlung: …
+Erwartete Entscheidung von: User / Admin
+Status: OFFEN → blockiert Lauf
+```
+
