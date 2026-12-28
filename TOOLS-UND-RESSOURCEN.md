@@ -74,10 +74,12 @@ Liste live: `gh repo list unicbda-droid --limit 100`
 
 | Kombination | VRAM | Machbar? |
 |---|---|---|
-| llama-server (12,5 GB) + ComfyUI idle (0,8 GB) | ~13,3 GB | ✅ ja (aktuell) |
-| + Ollama `qwen2.5:3b` (~2 GB) | ~15,3 GB | ⚠️ knapp, nur ohne Bildgenerierung |
-| + UE5-Editor (10–12 GB) | >23 GB | ❌ nein → llama/Comfy stoppen |
-| ComfyUI Bildgenerierung (SDXL/Flux 6–10 GB) + llama | >18 GB | ❌ nein → llama stoppen |
+| llama-server (32k Kontext, 14 Layer ≈ 9,4 GB) allein | ~9,4 GB | ✅ ja (aktuell, 6,6 GB frei) |
+| + ComfyUI idle (0,8–3,5 GB) | ~10–13 GB | ⚠️ nur idle, keine Bildgenerierung |
+| + UE5-Editor (10–12 GB) | >19 GB | ❌ nein → llama/Comfy stoppen |
+| ComfyUI Bildgenerierung (SDXL/Flux 6–10 GB) + llama | >16 GB | ❌ nein → llama stoppen |
+
+> **Kontext-Fix (F-002):** `opencode run` lädt agentisch mehrere Doku-Dateien und brauchte 18.656 Tokens. `llama-server` läuft deshalb mit `-c 32768 --n-gpu-layers 14` (statt 16384/16) — VRAM sogar geringer als zuvor.
 
 **Rotations-Skript:**
 ```bash

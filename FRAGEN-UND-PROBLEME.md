@@ -45,3 +45,4 @@ Erwartete Entscheidung von: User / Admin
 Status: OFFEN → blockiert Lauf
 ```
 | F-001 | 1 | FRAGE | PROBLEM Schritt 01: Prompt 17566 Tokens > Kontextlimit 16384 (llama-server) → Timeout | User/Admin | Schritt-Prompt verschlankt (nur Schrittdatei + Kurzregeln, gezielte Einzeldatei-Lektüre); Kontextbedarf < 2k Tokens | Lauf freigegeben, Schritt erneut prüfen | GELÖST | 2026-12-28 |
+| F-002 | 1 | FRAGE | PROBLEM F-002: agentischer Kontext 18656 Tokens > 16384 (opencode liest selbst mehrere Doku-Dateien) → Timeout | User/Admin | llama-server Kontext auf 32768 erhöht, --n-gpu-layers 14 (VRAM 9,4 GB, 6,6 GB frei); ComfyUI idle pausiert | Lauf freigegeben, Schritt erneut prüfen | GELÖST | 2026-12-28 |
