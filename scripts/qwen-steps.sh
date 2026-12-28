@@ -166,11 +166,11 @@ PY
     setf status running
     log "START Schritt $((idx+1))/$N: $TITLE"
     LIMIT="${STEP_TIMEOUT:-2400}"   # default 40 min pro Schritt
-    PROMPT="Du bist Systemadmin & Lead Developer. Führe AUSSCHLIESSLICH diesen einen Arbeitsschritt aus, nicht die gesamte Planung:
+    PROMPT="Du bist Systemadmin & Lead Developer. Führe AUSSCHLIESSLICH diesen einen Schritt aus:
 ---
 $(cat "$f")
 ---
-Regeln: AGENTEN-AUFTRAG.md, PROJECTE.md, CHECKLISTEN.md, QUALITAETSKONTROLLEN.md, TEAM.md, TOOLS-UND-RESSOURCEN.md beachten. Nur Open Source/Free, keine Secrets, VRAM-Rotation, Worktree-Trennung. Nach dem Schritt ./scripts/qa.sh ausführen. Kurz berichten: PROJEKT | AKTION | TOOL | ERGEBNIS | QK-STATUS."
+Regeln (kurz): VRAM-Rotation (ai-rotate.sh), Plan nur in diesem Ordner / Code nur in ~/LivingWorldMMO-code (feat/code), nur Open Source/Free, keine Secrets ausgeben, vor 'fertig' ./scripts/qa.sh. Lies bei Bedarf gezielt EINE Datei (AGENTEN-AUFTRAG.md, MEILENSTEINE.md, FRAGEN-UND-PROBLEME.md, PM-UEBERSICHT.md), nie alle auf einmal. Bei Unklarheit: ./scripts/qwen-steps.sh ask \"Frage\" (blockiert Lauf). Bericht: PROJEKT | AKTION | TOOL | ERGEBNIS | QK-STATUS."
     if timeout "$LIMIT" opencode run --model llama/qwen4-35b --auto "$PROMPT" > "$LOGDIR/step-$((idx+1)).log" 2>&1; then
       ./scripts/qa.sh >> "$LOGDIR/step-$((idx+1)).log" 2>&1 || true
       log "ENDE  Schritt $((idx+1))/$N: $TITLE (Log: step-$((idx+1)).log)"

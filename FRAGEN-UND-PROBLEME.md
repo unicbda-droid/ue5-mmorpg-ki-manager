@@ -44,4 +44,4 @@ Empfehlung: …
 Erwartete Entscheidung von: User / Admin
 Status: OFFEN → blockiert Lauf
 ```
-
+| F-001 | 1 | FRAGE | PROBLEM Schritt 01: Prompt 17566 Tokens > Kontextlimit 16384 (llama-server) → Timeout | User/Admin | Schritt-Prompt verschlankt (nur Schrittdatei + Kurzregeln, gezielte Einzeldatei-Lektüre); Kontextbedarf < 2k Tokens | Lauf freigegeben, Schritt erneut prüfen | GELÖST | 2026-12-28 |
