@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Pausierbarer Schritt-Controller für Qwen4-35B (mehrere Stunden/Tage).
 # Jeder Schritt ist eine Datei in steps/NN-*.md; State liegt in logs/steps-state.json.
+# WICHTIG: Diese Datei NICHT editieren, solange ein Schritt läuft (bash liest
+# die Datei inkrementell → Byte-Offset-Verschiebung führt zu Fehlmeldungen).
 # Nutzung: status | next | auto | pause | resume | skip | goto N | reset
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
