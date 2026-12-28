@@ -147,15 +147,15 @@ FPS (1080p/Medium), RAM/VRAM-Spitze, Streaming-Hitch-Zeit, Cold-Start-Ladezeit.
 | `Source/LivingWorld/Private/LMNPCProcessor.cpp` | Processor-Logik |
 | `Source/LivingWorld/Public/LMNPCSpawner.h` | `ALMNPCSpawner : AActor` — spawnt 1000 Entitäten |
 | `Source/LivingWorld/Private/LMNPCSpawner.cpp` | Spawner + Observer |
-| `Source/LivingWorld/Public/LMNPCRepresentation.h` | `ULMNPCRepresentation : UMassRepresentationBase` — Instanced/Simple-Skin |
-| `Source/LivingWorld/Private/LMNPCRepresentation.cpp` | LOD-Rendering |
+| `Source/LivingWorld/Public/LMNPCRepresentation.h` | *(F-010 Plan B)* `FLMNPCLODFragment : FMassFragment` + `ULMNPCRepresentationProcessor : UMassProcessor` — LOD/Instanced-Skin ueber MassRepresentation-Plugin |
+| `Source/LivingWorld/Private/LMNPCRepresentation.cpp` | LOD-Rendering / Simple-Skin-Wechsel |
 
 ### Klassen & Keys
 - `FLMNPCFragment` (MassFragment): `NeedValues[5]` (0–100), `TargetLocation`, `LODLevel` (0=voll/1=vereinfacht/2=gebacken), `bActive`.
 - `ULMNPCTag` (USTRUCT, MassType): Identifiziert NPC-Entitäten.
 - `ULMNPCProcessor : UMassProcessor` — liest `FLMNPCFragment`, schreibt Zielposition; anbindbar an Utility-AI-Score (T-03).
 - `ALMNPCSpawner : AActor` — `SpawnCount` (Default 1000), `SpawnRadius`.
-- `ULMNPCRepresentation : UMassRepresentationBase` — LOD-Stufen 0/1/2 + Cull-Distanzen (Konfig).
+- **F-010 Plan B (freigegeben):** `UMassRepresentationBase` existiert in UE 5.9 nicht. LOD-Stufen 0/1/2 ueber `FMassRepresentationFragment` / `FMassRepresentationLODFragment` (`EMassLOD::Type`) + eigenen `ULMNPCRepresentationProcessor` + `DefaultGame.ini`-Distanzen (5000/20000/50000 cm). `Build.cs`: `MassCore` explizit, `MassEntity`, `MassRepresentation`, `MassLOD`. Spawn via `AMassSpawner`-Klassen-Array (Editor-Platzhalter).
 
 ### LOD-Konzept (Spec, 3 Stufen)
 | Stufe | LOD | Cull-Distanz | Rendering |
