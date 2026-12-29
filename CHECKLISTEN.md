@@ -41,3 +41,6 @@
 - [x] `git -C ~/LivingWorldMMO-code status` sauber (`feat/code`, clean; main unverändert, kein Merge per User-Entscheid F-016)
 - [x] GPU-Prozesse: llama-server (Hauptprogramm, User-CFG) läuft autonom auf :8080; keine AI-Rotation für Hauptprogramm. Ollama-QS nur CPU/DRAM, bei Bedarf manuell.
 - [x] Änderungen an `ARBEITSPLAN.md`, `QUALITAETSKONTROLLEN.md`, `steps/12-*`, `scripts/qwen-steps.sh` vermerkt/dokumentiert
+- [x] Schritt 13: `./scripts/qa.sh` erneut ausgeführt → **6/6 PASS** (QK-01…QK-06, 2026-12-29)
+- [x] Schritt 13: `PROJECTE.md`-Status aktualisiert, Abschlussbericht `ABSCHLUSSBERICHT.md` + `logs/sandbox/step-13/ERGEBNIS.md` geschrieben
+- [x] Schritt 13: GitHub-Anleitung `unicbda-droid/ue5-mmorpg-ki-manager` synchronisiert (Stand 13/13)

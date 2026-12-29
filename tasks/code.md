@@ -195,6 +195,7 @@ CPU-Game-Thread-Frametime, GPU-Frametime, Updates/s, Speicher pro 1000 Entitäte
 - **Konfiguration `Config/DefaultGame.ini`:** `SpawnCount=1000`, `SpawnRadius=20000`, `LODCullDistances=5000.0,20000.0,50000.0`, `bUseInstancedSkinning=True`.
 - **Laufzeit-Messpunkte (Log-Kategorien im Code):** `[LMNPCSpawner] Spawned %d NPC-Entitäten in %.3fs` · `[LMNPCProcessor] Tick: %d Entitäten, Updates/s=%.1f` · `[LMNPCRepresentation] LOD0=%d LOD1=%d LOD2=%d (gecullt=%d)`.
 - **Noch offen (Laufzeit-/Editor-Verifikation, nicht im Build):** 30-min-Lauf, ≥ 30 FPS im dichtesten Cluster und GPU/CPU-Frametime werden mit Editor-Start (Schritt 12, nach `ai-rotate.sh ue5`) gemessen; `DefaultGame.ini` ohne abschließenden Zeilenumbruch (kosmetisch, von UBT akzeptiert).
+- **QA:** `scripts/qa.sh` → 6/6 bestanden (QK-01…QK-06, 2026-12-29); Messpunkte-Spezifizierung (4 Spec-Punkte → Log-Kategorien/Schritt 12) in `logs/step-6.log` dokumentiert.
 
 ---
 

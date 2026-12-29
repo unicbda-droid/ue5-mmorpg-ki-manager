@@ -11,6 +11,7 @@ Stand: 2026-12-29 · Doku-Repo: https://github.com/unicbda-droid/ue5-mmorpg-ki-m
 - **Ollama-QS/2.-Meinung** eingerichtet: Default `granite3.3:8b` (CPU-only, immer nur 1 Modell; `ollama-qs.sh`, `ollama-moe.sh`, `ollama-review.sh`). Kein huihui/qwen als Default, Modelle nicht gelöscht.
 - **Hauptprogramm**: llama-server `:8080` läuft mit User-CFG autonom auf GPU; **keine AI-Rotation im Hauptprogramm** (`qwen-steps.sh` Fallback entfernt). Rotation gilt nur für Nebenprogramm (Ollama/CPU+DRAM) manuell.
 - **Schritt 12 (3. Versuch)** dokumentiert: `logs/sandbox/step-12/ERGEBNIS.md` (kein Self-Kill, `qa.sh` 6/6).
+- **Schritt 13 (Abschluss, 2026-12-29)**: `qa.sh` erneut ausgeführt → 6/6 PASS; `CHECKLISTEN.md` F ergänzt/abgehakt; `PROJECTE.md`-Status aktualisiert (Zeile 1 🟢, Zeile 9 Sync-Vermerk); Bericht `logs/sandbox/step-13/ERGEBNIS.md`; GitHub-Anleitung `unicbda-droid/ue5-mmorpg-ki-manager` (master) synchronisiert.
 
 ## Offen / Blockiert (manuell)
 - **UE5-Editor Smoke-Test & 30-min-Metriken (T-01/T-02)**: `Content/WorldPartition/Main_WP.umap` fehlt, kein `Saved/Logs/` (Editor nie gestartet). Manuelle Checkliste: `logs/sandbox/step-12/ERGEBNIS.md`. QK-03/QK-06 automatisiert OK, Editor-Verifikation ausstehend.
