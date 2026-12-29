@@ -8,9 +8,9 @@
 |---|---|---|---|---|---|---|---|
 | **M0** | Baseline & Betrieb | 01 | Tag 1 · 09:00 | `qa.sh` 6/6, Dienste/VRAM/Disk dokumentiert, keine Abweichung ungeklärt | Admin | — | ⬜ offen |
 | **M1** | Plan & Specs fest | 03 | Tag 1 · 21:00 | `tasks/plan.md` + `tasks/code.md` vollständig, QK-11/12, keine Frage offen | Admin + User | M0 | ⬜ offen |
-| **M2** | Code standing | 08 | Tag 2 · 21:00 | UBT Build Exit 0, Map + MassEntity 1000 + Bedürfnisse in `feat/code`, QK-05/08 | Admin | M1 | ⬜ offen |
-| **M3** | Assets & Rig bereit | 10 | Tag 3 · 17:00 | CC0/HF-Lizenzen dokumentiert, ComfyUI-Output, Blender 17 Bones/`RunCycle`, QK-06/09/10 | Admin | M0, M1 | ⬜ offen |
-| **M4** | Release / Abnahme | 13 | Tag 4 · 21:00 | Merge `main`, Editor-Smoke-Test, Performance-Kriterien, `qa.sh` 6/6, GitHub-Doku aktuell | **User** | M2, M3 | ⬜ offen |
+| **M2** | Code standing | 08 | Tag 2 · 21:00 | UBT Build Exit 0, Map + MassEntity 1000 + Bedürfnisse in `feat/code`, QK-05/08 (12 Commits, +1307 Zeilen) | Admin | M1 | ✅ 2026-12-29 |
+| **M3** | Assets & Rig bereit | 10 | Tag 3 · 17:00 | CC0-Plan/Lizenzen in ASSETS.md, Blender 17 Bones/RunCycle headless OK, Exportpfad dokumentiert; ComfyUI-Download blockiert F-015 (Disk 16 GB) | Admin | M0, M1 | ⚠️ TEIL 2026-12-29 |
+| **M4** | Release / Abnahme | 13 | Tag 4 · 21:00 | Review bereit, Merge wartet auf User-Freigabe (F-016); Editor-Smoke/Performance/FPS-30min noch offen | **User** | M2, M3 | ⏳ wartet F-016 |
 
 ## Schematisch — Gate-Kette
 
