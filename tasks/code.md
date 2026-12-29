@@ -142,7 +142,7 @@ FPS (1080p/Medium), RAM/VRAM-Spitze, Streaming-Hitch-Zeit, Cold-Start-Ladezeit.
 | Pfad | Zweck |
 |---|---|
 | `Source/LivingWorld/Public/LMNPCFragment.h` | `FLMNPCFragment` — NPC-Daten (Bedürfnis-Referenz, Ziel, LOD-Stufe) |
-| `Source/LivingWorld/Public/LMNPCTag.h` | `ULMNPCTag` — MassEntity-Typen-Tag für NPC-Entitäten |
+| `Source/LivingWorld/Public/LMNPCTag.h` | `FLMNPCTag` — MassEntity-Typen-Tag für NPC-Entitäten (UHT: F-Prefix für USTRUCT ohne UObject-Basis) |
 | `Source/LivingWorld/Public/LMNPCProcessor.h` | `ULMNPCProcessor : UMassProcessor` — Wander-Bewegung |
 | `Source/LivingWorld/Private/LMNPCProcessor.cpp` | Processor-Logik |
 | `Source/LivingWorld/Public/LMNPCSpawner.h` | `ALMNPCSpawner : AActor` — spawnt 1000 Entitäten |
@@ -152,7 +152,7 @@ FPS (1080p/Medium), RAM/VRAM-Spitze, Streaming-Hitch-Zeit, Cold-Start-Ladezeit.
 
 ### Klassen & Keys
 - `FLMNPCFragment` (MassFragment): `NeedValues[5]` (0–100), `TargetLocation`, `LODLevel` (0=voll/1=vereinfacht/2=gebacken), `bActive`.
-- `ULMNPCTag` (USTRUCT, MassType): Identifiziert NPC-Entitäten.
+- `FLMNPCTag` (USTRUCT, MassType): Identifiziert NPC-Entitäten.
 - `ULMNPCProcessor : UMassProcessor` — liest `FLMNPCFragment`, schreibt Zielposition; anbindbar an Utility-AI-Score (T-03).
 - `ALMNPCSpawner : AActor` — `SpawnCount` (Default 1000), `SpawnRadius`.
 - **F-010 Plan B (freigegeben):** `UMassRepresentationBase` existiert in UE 5.9 nicht. LOD-Stufen 0/1/2 ueber `FMassRepresentationFragment` / `FMassRepresentationLODFragment` (`EMassLOD::Type`) + eigenen `ULMNPCRepresentationProcessor` + `DefaultGame.ini`-Distanzen (5000/20000/50000 cm). `Build.cs`: `MassCore` explizit, `MassEntity`, `MassRepresentation`, `MassLOD`. Spawn via `AMassSpawner`-Klassen-Array (Editor-Platzhalter).
@@ -187,6 +187,14 @@ LogMass: Display: 30-min-Lauf ohne Entity-Korruption/Crash
 
 ### Messpunkte
 CPU-Game-Thread-Frametime, GPU-Frametime, Updates/s, Speicher pro 1000 Entitäten.
+
+### Umsetzungsstand (Schritt 06, 2026-12-29, F-010 Plan B / F-013 / F-014)
+- **UBT-Build:** `RunUBT.sh LivingWorldEditor Linux Development -project=.../LivingWorld.uproject` → `Result: Succeeded`, `EXIT=0` (Verifikation 02:25 Uhr nach agentischem Build).
+- **Commits auf `feat/code`** (inkrementell, 454 Zeilen / 10 Dateien, Worktree sauber):
+  `354001f` LODFragment+Representation-Header · `4681b1f` Representation-Impl · `b3eba60` Fragmente/Tag/Wander-Processor/Batch-Spawn · `fb3ea57` DefaultGame.ini · `901e3cd` UHT-Tag-Prefix `FLMNPCTag`, struct-Forwarddecls, `TConstArrayView`.
+- **Konfiguration `Config/DefaultGame.ini`:** `SpawnCount=1000`, `SpawnRadius=20000`, `LODCullDistances=5000.0,20000.0,50000.0`, `bUseInstancedSkinning=True`.
+- **Laufzeit-Messpunkte (Log-Kategorien im Code):** `[LMNPCSpawner] Spawned %d NPC-Entitäten in %.3fs` · `[LMNPCProcessor] Tick: %d Entitäten, Updates/s=%.1f` · `[LMNPCRepresentation] LOD0=%d LOD1=%d LOD2=%d (gecullt=%d)`.
+- **Noch offen (Laufzeit-/Editor-Verifikation, nicht im Build):** 30-min-Lauf, ≥ 30 FPS im dichtesten Cluster und GPU/CPU-Frametime werden mit Editor-Start (Schritt 12, nach `ai-rotate.sh ue5`) gemessen; `DefaultGame.ini` ohne abschließenden Zeilenumbruch (kosmetisch, von UBT akzeptiert).
 
 ---
 

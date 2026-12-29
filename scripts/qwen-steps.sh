@@ -186,7 +186,7 @@ PY
       echo "- Vor 'fertig': cd $DIR && ./scripts/qa.sh (6/6)"
       echo "- Bei Unklarheit/Problem: cd $DIR && ./scripts/qwen-steps.sh ask \"Frage\" → blockiert Lauf"
       echo "- KONTEXTSCHUTZ: keine Datei > 5 KB vollständig lesen! MMORPG-Plan.md (75 KB) NUR mit sed -n 'A,Bp' laut Schrittdatei; UE5-Engine-Header/Quellcode NIE ganz lesen, nur grep -n -m 10; keine Verzeichnis-Listings des Projektordners."
-      echo "- OUTPUT-SCHUTZ: mehrere kleine Edit-/Write-Calls (je < 1200 Tokens), nie ein großer Block (-n 8192 Output-Limit)."
+      echo "- OUTPUT-SCHUTZ: mehrere kleine Edit-/Write-Calls (je < 1200, max. ~3000 Tokens), nach jeder Dateigruppe Zwischenstand-Commit auf feat/code (F-013/F-014)."
     } > "$SB/AUFGABE.md"
     PROMPT="Lies AUSSCHLIESSLICH AUFGABE.md in diesem Verzeichnis und führe genau diesen einen Schritt aus. Lies KEINE anderen Dateien automatisch und kein Verzeichnis-Listing des Projektordners; falls eine bestimmte Datei benötigt wird, lies nur diese eine gezielt per Absolutpfad. Bericht im Format: PROJEKT | AKTION | TOOL | ERGEBNIS | QK-STATUS."
     if timeout "$LIMIT" opencode run --model "$MODEL" --auto "$PROMPT" "$SB" > "$LOGDIR/step-$((idx+1)).log" 2>&1; then
