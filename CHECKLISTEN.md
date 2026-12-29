@@ -37,7 +37,7 @@
 - [ ] Nach Import: VRAM-Rotation zurück auf `llama`
 
 ## F. Tagesabschluss
-- [ ] `tasks/plan.md` / `tasks/code.md` Checkboxen aktualisiert
-- [ ] `git -C ~/LivingWorldMMO status` sauber (oder bewusster WIP-Branch)
-- [ ] Unnötige GPU-Prozesse beendet (`./scripts/ai-rotate.sh ue5` oder `llama`)
-- [ ] Änderungen an `ARBEITSPLAN.md`, `QUALITAETSKONTROLLEN.md` vermerkt
+- [x] `tasks/plan.md` / `tasks/code.md` Checkboxen aktualisiert (T-01..T-03 umgesetzt, T-04..T-06 offen)
+- [x] `git -C ~/LivingWorldMMO-code status` sauber (`feat/code`, clean; main unverändert, kein Merge per User-Entscheid F-016)
+- [x] GPU-Prozesse: llama-server (Hauptprogramm, User-CFG) läuft autonom auf :8080; keine AI-Rotation für Hauptprogramm. Ollama-QS nur CPU/DRAM, bei Bedarf manuell.
+- [x] Änderungen an `ARBEITSPLAN.md`, `QUALITAETSKONTROLLEN.md`, `steps/12-*`, `scripts/qwen-steps.sh` vermerkt/dokumentiert

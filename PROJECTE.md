@@ -4,7 +4,7 @@ Jede Zeile: **Projekt · Pfad · Status · Richtige Tools · Anleitung**
 
 | # | Projekt | Pfad | Status | Tools | Anleitung / Referenz |
 |---|---|---|---|---|---|
-| 1 | **UE5 MMORPG (LivingWorld)** | `~/LivingWorldMMO-code` (Branch `feat/code`), Doku hier | 🔄 Phase 2 offen | `build-ue5.sh`, UBT, `UnrealEditor`, `git worktree` | `MMORPG-Plan.md` §26/§51, `ARBEITSPLAN.md` Phase 2, `CHECKLISTEN.md` D |
+| 1 | **UE5 MMORPG (LivingWorld)** | `~/LivingWorldMMO-code` (Branch `feat/code`), Doku hier | 🔄 Phase 2 teilweise (T-01..T-03 Code+Build OK; Smoke-Test/Assets/Merge offen/manuell) | `build-ue5.sh`, UBT, `UnrealEditor`, `git worktree` | `MMORPG-Plan.md` §26/§51, `ARBEITSPLAN.md` Phase 2, `CHECKLISTEN.md` D, `logs/sandbox/step-12/ERGEBNIS.md` |
 | 2 | **UE5 Source-Build** | `~/UnrealEngine` | ✅ fertig (7547 Module) | `build-ue5.sh`, `~/ue5-build.log` | `README.md`, `build-ue5.sh` |
 | 3 | **Blender Laufender Mensch** | `~/Dokumente/vscodium/blender-laufender-mensch` | ✅ Rig+RunCycle fertig, Erweiterungen offen | `blender --background`, `build_figur.py`, `animiere_lauf.py` | `docs/architektur.md`, `README.md` |
 | 4 | **OpenCode + llama Setup-Doku** | `~/opencode-llama-tutorial`, `~/Dokumente/vscodium/Wie-der-KI-Assistent-gestartet-wird.md` | ✅ dokumentiert, aktualisierbar | `opencode`, `llama-server`, `~/.config/opencode/opencode.jsonc` | `01-opencode.md` … `04-dokumentation.md` |

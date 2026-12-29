@@ -161,9 +161,10 @@ PY
     if [ "$st" = "paused" ] || [ "$st" = "blocked" ]; then echo "Status $st — erst resume / resolve."; exit 0; fi
     f="$(cur_file)"
     if [ -z "$f" ]; then echo "Alle $N Schritte erledigt."; setf status done; exit 0; fi
-    # VRAM: für Plan/Code-Schritte llama aktiv, kein Editor/Comfy-Bildgen
+    # Hauptprogramm: llama-server soll autonom laufen (keine AI-Rotation).
+    # Nebenprogramm-Rotation (Ollama/CPU+DRAM) nur manuell separat.
     if ! curl -sf --max-time 3 -H "Authorization: Bearer $(tr -d '\r\n' < "$KEYFILE")" http://127.0.0.1:8080/v1/models >/dev/null; then
-      ./scripts/ai-rotate.sh llama >/dev/null
+      echo "WARNUNG: llama-server :8080 nicht erreichbar. Kein Auto-Rotate (Hauptprogramm laeuft autonom). Bitte Server manuell starten."
     fi
     TITLE="$(head -1 "$f" | sed 's/^# *//')"
     setf status running
